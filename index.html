@@ -94,10 +94,7 @@ a{color:var(--sky-600)}
 .wrap{width:100%; max-width:1180px; margin:0 auto; padding:0 16px}
 .head-in{display:flex; align-items:center; gap:14px; padding-block:10px 14px; flex-wrap:wrap}
 .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:#fff; min-width:0; flex:1 1 280px}
-.brand img{
-  width:54px; height:54px; object-fit:contain; flex:none; padding:4px; border-radius:50%;
-  background:radial-gradient(circle at 35% 28%,#fff,#eaf3ff 70%); box-shadow:0 0 0 2px rgba(246,216,120,.95), 0 6px 14px rgba(6,33,77,.35), inset 0 -3px 6px rgba(20,114,224,.18);
-}
+.brand img{width:58px; height:58px; object-fit:contain; flex:none}   /* ตราโรงเรียนไม่มีกรอบ */
 .brand b{display:block; font-family:var(--font-head); font-weight:600; font-size:1.08rem; line-height:1.25; text-shadow:0 1px 2px rgba(6,33,77,.45)}
 .brand small{display:block; color:#e4f1ff; font-size:.8rem; line-height:1.35; text-shadow:0 1px 1px rgba(6,33,77,.35)}
 .nav{display:flex; gap:6px; align-items:center; flex-wrap:wrap}
@@ -417,6 +414,38 @@ td.num{font-variant-numeric:tabular-nums; font-weight:600; white-space:nowrap}
   input,select,textarea,.date-btn{border-color:var(--navy-800)}
   .site-head,.site-foot{background:var(--sky-800)}
 }
+/* ---------- ประกาศแจ้งครู ---------- */
+.notice{position:relative; overflow:hidden; margin:0 0 18px; padding:20px 22px 18px; border-radius:20px; border:1.5px solid var(--gold-300);
+  background:linear-gradient(160deg,#fffdf3 0%,#fff6d4 100%); box-shadow:inset 0 1px 0 #fff, 0 16px 30px -20px rgba(125,90,8,.7)}
+.notice::before{content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background:var(--gold-grad)}
+.notice h2{display:flex; align-items:center; gap:10px; font-size:1.1rem; color:#5b4300; margin-bottom:4px}
+.notice h2 svg{width:24px; height:24px; color:var(--gold-600); flex:none}
+.notice .sub{margin:0 0 14px; color:#6b5a2a; font-size:.92rem}
+.nsteps{list-style:none; margin:0; padding:0; display:grid; gap:10px; counter-reset:n}
+@media(min-width:760px){.nsteps{grid-template-columns:repeat(3,1fr); gap:14px}}
+.nsteps li{position:relative; display:flex; gap:12px; align-items:flex-start; padding:12px 14px; border-radius:14px; background:rgba(255,255,255,.82); border:1px solid #f1d98a; box-shadow:0 6px 14px -10px rgba(125,90,8,.6)}
+.nsteps .no{flex:none; display:grid; place-items:center; width:34px; height:34px; border-radius:50%; font-weight:700; color:#fff; font-family:var(--font-head); border:1px solid rgba(255,255,255,.85); box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 5px 10px -4px rgba(6,33,77,.6); text-shadow:0 1px 1px rgba(0,0,0,.3)}
+.nsteps li:nth-child(1) .no{background:linear-gradient(180deg,#5db0ff,#0d57b8)}
+.nsteps li:nth-child(2) .no{background:linear-gradient(180deg,#ffc94d,#c98400)}
+.nsteps li:nth-child(3) .no{background:linear-gradient(180deg,#ff7a85,#c4202e)}
+.nsteps b{display:block; color:var(--navy-900); line-height:1.35}
+.nsteps small{display:block; margin-top:2px; color:#5a6578; line-height:1.4}
+.npop{max-width:560px; text-align:center; padding:0 0 22px; overflow:hidden}
+.npop .hd{padding:24px 22px 18px; color:#fff; background:linear-gradient(135deg,#3a99fb 0%,#1472e0 55%,#0d57b8 100%); border-bottom:3px solid var(--gold-300); position:relative}
+.npop .hd::before{content:""; position:absolute; left:0; right:0; top:0; height:50%; background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0)); pointer-events:none}
+.npop .hd>*{position:relative}
+.npop .bell{display:grid; place-items:center; width:58px; height:58px; margin:0 auto 10px; border-radius:50%; background:var(--gold-grad); color:#4a3400; border:2px solid rgba(255,255,255,.85); box-shadow:0 8px 16px -6px rgba(6,33,77,.7), inset 0 1px 0 rgba(255,255,255,.9)}
+.npop .bell svg{width:30px; height:30px}
+.npop h2{margin:0; color:#fff; font-size:1.3rem; text-shadow:0 1px 2px rgba(6,33,77,.5)}
+.npop .hd p{margin:4px 0 0; color:#e4f1ff; font-size:.92rem}
+.npop .nsteps{display:grid; grid-template-columns:1fr; gap:10px; padding:18px 20px 4px; text-align:left}
+.npop .nsteps li{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+.npop .nsteps li:nth-child(2){animation-delay:.12s}.npop .nsteps li:nth-child(3){animation-delay:.24s}
+.npop .foot{margin:12px 20px 0; font-size:.88rem; color:var(--ink-2)}
+.npop .acts{justify-content:center; margin-top:16px}
+.sg{display:grid; gap:10px; grid-template-columns:1fr; padding:14px; margin-bottom:12px; border-radius:14px; background:linear-gradient(180deg,#f7fbff,var(--sky-100)); border:1px solid var(--sky-200)}
+@media(min-width:620px){.sg{grid-template-columns:1fr 1fr}}
+.sg h3{grid-column:1/-1; font-size:1rem; color:var(--navy-900); margin:0}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important; transition:none!important}
 }
@@ -520,6 +549,7 @@ const ICONS = {
   lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   check: '<path d="m5 12 5 5L20 7"/>',
+  bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',
   logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
   edit: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
@@ -725,11 +755,44 @@ const PCACHE = 'pp_public_v1';
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
+const NOTICE = [
+  ['ระบบจะแจ้งเตือนผู้ยืม', 'เมื่อใกล้ครบกำหนดและเมื่อเลยกำหนดส่งคืนเงินยืม'],
+  ['โรงเรียนจะแจ้งเตือนเป็นลายลักษณ์อักษร', 'หากยังไม่ดำเนินการส่งคืนหรือเคลียร์เงินยืมตามกำหนด'],
+  ['โรงเรียนจะแจ้งสำนักงานเขตพื้นที่การศึกษา', 'เพื่อหักเงินเดือนส่งคืนเงินยืมราชการ']
+];
+const noticeSteps = () => `<ol class="nsteps">${NOTICE.map((n, i) => `<li><span class="no">${i + 1}</span><span><b>${n[0]}</b><small>${n[1]}</small></span></li>`).join('')}</ol>`;
+function noticeHtml() {
+  return `<section class="notice" aria-labelledby="ntt">
+    <h2 id="ntt">${ico('bell')}ประกาศถึงคุณครูและบุคลากร: ขั้นตอนเมื่อเงินยืมเกินกำหนด</h2>
+    <p class="sub">โปรดตรวจสอบสถานะของท่านในตารางด้านล่าง และส่งคืนหรือเคลียร์เงินยืมให้ทันตามกำหนด</p>
+    ${noticeSteps()}</section>`;
+}
+let NOTICE_SEEN = false;
+function showNotice() {
+  if (NOTICE_SEEN) return; NOTICE_SEEN = true;
+  const prev = document.activeElement;
+  const bd = document.createElement('div'); bd.className = 'backdrop';
+  bd.innerHTML = `<div class="modal glass npop" role="dialog" aria-modal="true" aria-labelledby="npt">
+    <div class="hd"><span class="bell">${ico('bell')}</span><h2 id="npt">แจ้งคุณครูและบุคลากร</h2><p>ขั้นตอนดำเนินการเมื่อเงินยืมทางราชการเกินกำหนด</p></div>
+    ${noticeSteps()}
+    <p class="foot">โปรดตรวจสอบสถานะเงินยืมของท่านและส่งคืนให้ทันตามกำหนด</p>
+    <div class="acts"><button type="button" class="btn gold" id="npOk">${ico('check')}รับทราบ</button></div></div>`;
+  document.body.appendChild(bd);
+  const close = () => { bd.remove(); document.removeEventListener('keydown', onKey); if (prev && prev.focus) try { prev.focus(); } catch (e) {} };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  bd.addEventListener('mousedown', e => { if (e.target === bd) close(); });
+  $('#npOk', bd).onclick = close;
+  setTimeout(() => $('#npOk', bd).focus(), 30);
+}
+
 function viewPublic() {
+  if (!session.user) setTimeout(showNotice, 350);
   mount(`
     <span class="eyebrow">กลุ่มบริหารงบประมาณ</span>
     <h1 class="page-title">ทะเบียนติดตามเงินยืมทางราชการ</h1>
     <p class="lead">แสดงรายการเงินยืมที่ยังไม่ได้เคลียร์ พร้อมสถานะการส่งคืนตามระยะเวลาที่กำหนด เพื่อให้ผู้ยืมติดตามและดำเนินการได้ทันเวลา</p>
+    ${noticeHtml()}
     ${DEMO ? '<div class="alert info demo-banner" role="note"><b>โหมดตัวอย่าง</b> — ยังไม่ได้เชื่อมต่อฐานข้อมูล ข้อมูลด้านล่างเป็นข้อมูลสมมติ (ตั้งค่า <code>API_URL</code> ในไฟล์ index.html เพื่อใช้งานจริง)</div>' : ''}
     <div class="tiles" id="tiles"></div>
     <div class="glass">
@@ -854,10 +917,10 @@ const FUND = {
 const FUND_OTHER = 'อื่น ๆ (โปรดระบุ)';
 const LT_TRIP = 'ไปราชการ', LT_PROJECT = 'ดำเนินงานโครงการ/กิจกรรม';
 const ADD_NEW = '__add__';
-let OPTS = null, OPTS_AT = 0, EDIT = null, EDIT_BACK = '#/track', DATES = {};
+let SIGNERS = null, OPTS = null, OPTS_AT = 0, EDIT = null, EDIT_BACK = '#/track', DATES = {};
 
 async function loadOptions(force) {
-  if (!OPTS || force || Date.now() - OPTS_AT > 300000) { const d = await api({ action: 'bootstrap' }); OPTS = d.options; OPTS_AT = Date.now(); }
+  if (!OPTS || force || Date.now() - OPTS_AT > 300000) { const d = await api({ action: 'bootstrap' }); OPTS = d.options; SIGNERS = d.signers || null; OPTS_AT = Date.now(); }
   return OPTS;
 }
 
@@ -1234,7 +1297,7 @@ async function viewReport() {
     openDatePicker({ value: RP[k], title: k === 'from' ? 'ตั้งแต่วันที่ยืม' : 'ถึงวันที่ยืม', min: k === 'to' ? RP.from : '', onPick: iso => { RP[k] = iso; if (RP.to && RP.from > RP.to) RP.to = RP.from; sync(); } });
   });
   $$('[data-clr]', $('#rbox')).forEach(b => b.onclick = () => { RP[b.dataset.clr] = ''; sync(); });
-  $('#rpdf').onclick = () => openReport(reportHtml(reportRows()));
+  $('#rpdf').onclick = async () => { try { await loadOptions(); } catch (e) {} openReport(reportHtml(reportRows())); };
   $('#rcsv').onclick = () => downloadCsv(reportRows());
   sync();
 }
@@ -1248,6 +1311,8 @@ function reportTitleLines() {
 
 function reportHtml(rows) {
   const t = reportTotals(rows), ti = reportTitleLines(), who = session.user ? session.user.name : '';
+  const sg = (SIGNERS && SIGNERS.length === 3) ? SIGNERS : [{ title: 'ผู้จัดทำ (เจ้าหน้าที่การเงิน)', name: '' }, { title: 'ผู้ตรวจสอบ', name: '' }, { title: 'ผู้อำนวยการสถานศึกษา', name: '' }];
+  const sgBox = (x, d) => `<div><div class="ln">ลงชื่อ ..............................</div><div>(${esc(x.name || d || '..............................')})</div><div>${esc(x.title)}</div></div>`;
   const dash = '-';
   const body = rows.length ? rows.map((l, i) => `<tr>
       <td class="c">${i + 1}</td><td class="c">${esc(thShort(l.payDate))}</td><td class="c">${esc(l.contractNo)}</td><td>${esc(l.borrower)}</td><td>${esc(l.detail)}</td>
@@ -1295,9 +1360,9 @@ tfoot td{font-weight:700}
 <tfoot><tr><td colspan="5" class="r">รวม ${t.n} รายการ</td><td class="r">${fmt(t.loan)}</td><td colspan="4"></td><td class="r">${fmt(t.back)}</td><td class="r">${fmt(t.left)}</td></tr></tfoot>
 </table>
 <div class="sign">
-<div><div class="ln">ลงชื่อ ..............................</div><div>(${esc(who || '..............................')})</div><div>ผู้จัดทำ (เจ้าหน้าที่การเงิน)</div></div>
-<div><div class="ln">ลงชื่อ ..............................</div><div>(..............................)</div><div>ผู้ตรวจสอบ</div></div>
-<div><div class="ln">ลงชื่อ ..............................</div><div>(..............................)</div><div>ผู้อำนวยการสถานศึกษา</div></div>
+${sgBox(sg[0], who)}
+${sgBox(sg[1])}
+${sgBox(sg[2])}
 </div>
 <script>window.addEventListener('load',function(){var f=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();f.then(function(){setTimeout(function(){window.print()},500)})})<\/script>
 </body></html>`;
@@ -1346,11 +1411,11 @@ let ADM_TAB = 'users';
 function viewAdmin() {
   mount(`<span class="eyebrow">ผู้ดูแลระบบ</span>
     <h1 class="page-title">จัดการระบบ</h1>
-    <p class="lead">จัดการผู้ใช้งาน รายชื่อผู้ยืม เลขที่สัญญา การแจ้งเตือนผ่าน LINE และบัญชีของคุณ (การแก้ไข/ลบรายการและยกเลิกการคืนเงิน เจ้าหน้าที่ทุกคนทำได้ที่เมนู “ติดตาม/เคลียร์” และ “คืนเงินแล้ว”)</p>
+    <p class="lead">จัดการผู้ใช้งาน รายชื่อผู้ยืม เลขที่สัญญา ผู้ลงนามรายงาน การแจ้งเตือนผ่าน LINE และบัญชีของคุณ (การแก้ไข/ลบรายการและยกเลิกการคืนเงิน เจ้าหน้าที่ทุกคนทำได้ที่เมนู “ติดตาม/เคลียร์” และ “คืนเงินแล้ว”)</p>
     <div class="tabs" role="tablist">
-      <button role="tab" data-t="users">ผู้ใช้งานระบบ</button><button role="tab" data-t="opts">รายชื่อผู้ยืม</button><button role="tab" data-t="cno">เลขที่สัญญา</button><button role="tab" data-t="line">แจ้งเตือน LINE</button><button role="tab" data-t="me">บัญชีของฉัน</button></div>
+      <button role="tab" data-t="users">ผู้ใช้งานระบบ</button><button role="tab" data-t="opts">รายชื่อผู้ยืม</button><button role="tab" data-t="cno">เลขที่สัญญา</button><button role="tab" data-t="sign">ผู้ลงนามรายงาน</button><button role="tab" data-t="line">แจ้งเตือน LINE</button><button role="tab" data-t="me">บัญชีของฉัน</button></div>
     <div id="atab"></div>`);
-  const sel = t => { ADM_TAB = t; $$('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t)); ({ users: admUsers, opts: admOpts, cno: admCno, line: admLine, me: admMe })[t](); };
+  const sel = t => { ADM_TAB = t; $$('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t)); ({ users: admUsers, opts: admOpts, cno: admCno, sign: admSign, line: admLine, me: admMe })[t](); };
   $$('.tabs button').forEach(b => b.onclick = () => sel(b.dataset.t));
   sel(ADM_TAB);
 }
@@ -1405,6 +1470,26 @@ async function admOpts() {
   $$('[data-rm]', box).forEach(b => b.onclick = async () => {
     if (await openModal({ title: 'ลบรายการ', danger: true, ok: 'ลบ', body: `<p style="margin:0">ลบ “<b>${esc(b.dataset.v)}</b>” ออกจากรายการเลือก?<br><small style="color:var(--ink-2)">ข้อมูลเงินยืมเดิมที่บันทึกไว้แล้วจะไม่ได้รับผลกระทบ</small></p>`, onSubmit: async () => { OPTS = await api({ action: 'removeOption', type: b.dataset.rm, value: b.dataset.v }); } })) { toast('ลบแล้ว'); admOpts(); }
   });
+}
+
+async function admSign() {
+  const box = $('#atab'); box.innerHTML = '<div class="glass pad"><div class="sk"></div></div>';
+  let sg; try { await loadOptions(true); sg = SIGNERS; } catch (e) { box.innerHTML = `<div class="alert err">${esc(e.message)}</div>`; return; }
+  const lb = ['ผู้ลงนามคนที่ 1 (ซ้าย)', 'ผู้ลงนามคนที่ 2 (กลาง)', 'ผู้ลงนามคนที่ 3 (ขวา)'];
+  box.innerHTML = `<div class="glass pad" style="max-width:760px"><h2 style="font-size:1.1rem;margin-bottom:4px">ผู้ลงนามในรายงาน (PDF)</h2>
+    <p class="hint" style="margin:0 0 14px">กำหนดชื่อและตำแหน่งที่จะพิมพ์ท้ายรายงานทะเบียนคุมเงินยืม · เว้นชื่อว่างไว้ = พิมพ์เป็นเส้นประให้เซ็นเอง (ช่องแรกถ้าเว้นว่างจะใช้ชื่อผู้พิมพ์รายงาน)</p>
+    <form id="sgf" novalidate><div class="alert err" id="sge" role="alert" hidden></div>
+    ${sg.map((x, i) => `<div class="sg"><h3>${lb[i]}</h3>
+      <div><label class="l" for="sgn${i}">ชื่อ-สกุล</label><input id="sgn${i}" type="text" maxlength="80" value="${esc(x.name)}" placeholder="เช่น นางสาวสมหญิง ใจดี" autocomplete="off"></div>
+      <div><label class="l" for="sgt${i}">ตำแหน่ง / หน้าที่</label><input id="sgt${i}" type="text" maxlength="80" value="${esc(x.title)}" autocomplete="off"></div></div>`).join('')}
+    <button class="btn gold" type="submit">${ico('check')}บันทึกผู้ลงนาม</button></form></div>`;
+  $('#sgf').onsubmit = async e => {
+    e.preventDefault(); const er = $('#sge'); er.hidden = true;
+    try {
+      const signers = [0, 1, 2].map(i => ({ name: $('#sgn' + i).value, title: $('#sgt' + i).value }));
+      const r = await api({ action: 'signSave', signers }); SIGNERS = r.signers; toast('บันทึกผู้ลงนามแล้ว'); admSign();
+    } catch (ex) { er.textContent = ex.message; er.hidden = false; }
+  };
 }
 
 async function admCno() {
